@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://bbbf31gr8uwdc"]
+
+[ext_resource type="Script" uid="uid://7rw55ldqw76w" path="res://scripts/ui/score_ui.gd" id="1_u7n8c"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vv7ut"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[node name="ScoreUI" type="CanvasLayer" unique_id=1618774147]
+script = ExtResource("1_u7n8c")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=246948629]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+mouse_behavior_recursive = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_vv7ut")
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=1063922305]
+layout_mode = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer" unique_id=555806101]
+layout_mode = 2
+
+[node name="Score" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=347423725]
+layout_mode = 2
+
+[node name="ScoreLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Score" unique_id=655320132]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+text = "Score:"
+
+[node name="ScoreValue" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Score" unique_id=1257732402]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+text = "0"
+
+[node name="Highscore" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1518579022]
+layout_mode = 2
+
+[node name="HighscoreLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Highscore" unique_id=1983430579]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+text = "Highscore:"
+
+[node name="HighscoreValue" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Highscore" unique_id=1730442574]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+text = "0"

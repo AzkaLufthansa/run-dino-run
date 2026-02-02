@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://s6p48v6bbsjv"]
+
+[ext_resource type="Texture2D" uid="uid://0ghiha08ga0d" path="res://assets/images/backgrounds/plx-1.png" id="1_0gwb6"]
+[ext_resource type="Script" uid="uid://b103m4u4jjtpn" path="res://scripts/environment/background.gd" id="1_j6set"]
+[ext_resource type="Texture2D" uid="uid://b5skb3wc2y1p7" path="res://assets/images/backgrounds/plx-2.png" id="2_erhnf"]
+[ext_resource type="Texture2D" uid="uid://druj5vatbtp01" path="res://assets/images/backgrounds/plx-3.png" id="3_b41gc"]
+[ext_resource type="Texture2D" uid="uid://cuktoty13k0qn" path="res://assets/images/backgrounds/plx-5.png" id="4_4ivp6"]
+[ext_resource type="Texture2D" uid="uid://cpvnd8bgfgyrm" path="res://assets/images/backgrounds/plx-4.png" id="4_y8pcw"]
+
+[node name="Background" type="ParallaxBackground" unique_id=345389599]
+script = ExtResource("1_j6set")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=653007720]
+texture = ExtResource("1_0gwb6")
+centered = false
+
+[node name="Tree1" type="Parallax2D" parent="." unique_id=23957263]
+scroll_scale = Vector2(0.6, 0.6)
+repeat_size = Vector2(1152, 0)
+repeat_times = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Tree1" unique_id=1555199065]
+texture = ExtResource("2_erhnf")
+centered = false
+
+[node name="Tree2" type="Parallax2D" parent="." unique_id=987993877]
+scroll_scale = Vector2(0.7, 0.7)
+repeat_size = Vector2(1152, 0)
+repeat_times = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Tree2" unique_id=594649987]
+texture = ExtResource("3_b41gc")
+centered = false
+
+[node name="Tree3" type="Parallax2D" parent="." unique_id=621415834]
+scroll_scale = Vector2(0.8, 0.8)
+repeat_size = Vector2(1152, 0)
+repeat_times = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Tree3" unique_id=1091046837]
+texture = ExtResource("4_y8pcw")
+centered = false
+
+[node name="Tree4" type="Parallax2D" parent="." unique_id=984378632]
+scroll_scale = Vector2(0.9, 0.9)
+repeat_size = Vector2(1152, 0)
+repeat_times = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Tree4" unique_id=736129723]
+texture = ExtResource("4_4ivp6")
+centered = false

@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://cy0j76l7eeuie"]
+
+[ext_resource type="PackedScene" uid="uid://bw10w2ecdey75" path="res://scenes/environment/ground.tscn" id="1_0wfyh"]
+[ext_resource type="PackedScene" uid="uid://s6p48v6bbsjv" path="res://scenes/environment/background.tscn" id="1_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://cqqyveasbsovi" path="res://scenes/player/player.tscn" id="1_o5qli"]
+[ext_resource type="Script" uid="uid://clco8avjh1m3e" path="res://scripts/player/camera.gd" id="4_jyhfs"]
+
+[node name="Node2D" type="Node2D" unique_id=1319144943]
+
+[node name="Background" parent="." unique_id=1773527164 instance=ExtResource("1_jyhfs")]
+offset_left = 576.0
+offset_top = 320.0
+offset_right = 576.0
+offset_bottom = 320.0
+
+[node name="Ground" parent="." unique_id=1967420074 instance=ExtResource("1_0wfyh")]
+
+[node name="Player" parent="." unique_id=865745188 instance=ExtResource("1_o5qli")]
+position = Vector2(-72, 549)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1257985033]
+anchor_mode = 0
+limit_enabled = false
+limit_left = 0
+limit_top = 0
+limit_right = 1152
+limit_bottom = 648
+script = ExtResource("4_jyhfs")

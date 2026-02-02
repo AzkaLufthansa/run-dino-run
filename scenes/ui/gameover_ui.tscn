@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://cymdx8apps6xp"]
+
+[ext_resource type="Script" uid="uid://djhmbb7jqr5bt" path="res://scripts/ui/gameover_ui.gd" id="1_edwha"]
+
+[node name="GameoverUI" type="CanvasLayer" unique_id=1444632971]
+script = ExtResource("1_edwha")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1964449348]
+process_mode = 2
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=648139024]
+layout_mode = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer" unique_id=291956138]
+layout_mode = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=155331061]
+layout_mode = 2
+text = "Game Over"
+horizontal_alignment = 1
+
+[node name="Separator" type="Control" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1273735910]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="Score" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=603693727]
+layout_mode = 2
+alignment = 1
+
+[node name="ScoreLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Score" unique_id=1492964341]
+layout_mode = 2
+text = "Score: "
+horizontal_alignment = 1
+
+[node name="ScoreText" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Score" unique_id=504941877]
+unique_name_in_owner = true
+layout_mode = 2
+text = "0"
+horizontal_alignment = 1
+
+[node name="Highscore" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1267796513]
+layout_mode = 2
+alignment = 1
+
+[node name="HighscoreLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Highscore" unique_id=2049767662]
+layout_mode = 2
+text = "Highscore:"
+horizontal_alignment = 1
+
+[node name="HighscoreText" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Highscore" unique_id=1516046689]
+unique_name_in_owner = true
+layout_mode = 2
+text = "0"
+horizontal_alignment = 1
+
+[node name="Separator2" type="Control" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1875934594]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=913557370]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="RestartButton" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=927734028]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+text = "Restart
+"
+
+[node name="ExitButton" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=676507407]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+text = "Exit"
+
+[connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/RestartButton" to="." method="_on_restart_button_pressed"]
+[connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/ExitButton" to="." method="_on_exit_button_pressed"]

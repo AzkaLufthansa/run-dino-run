@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://7qclpqlkgfde"]
+
+[ext_resource type="Script" uid="uid://cysqm7l7msfri" path="res://scripts/ui/pause_ui.gd" id="1_xt3ok"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j33sd"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[node name="PauseUI" type="CanvasLayer" unique_id=1472451446]
+process_mode = 3
+script = ExtResource("1_xt3ok")
+
+[node name="ButtonContainer" type="PanelContainer" parent="." unique_id=1863389011]
+process_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_j33sd")
+
+[node name="MarginContainer" type="MarginContainer" parent="ButtonContainer" unique_id=1252412296]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="PauseButton" type="Button" parent="ButtonContainer/MarginContainer" unique_id=1259398476]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+text = "Pause"
+
+[node name="PauseMenu" type="PanelContainer" parent="." unique_id=686807024]
+process_mode = 2
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PauseMenu" unique_id=295486659]
+layout_mode = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="PauseMenu/VBoxContainer" unique_id=1430022279]
+layout_mode = 2
+text = "PAUSED"
+horizontal_alignment = 1
+
+[node name="Separator" type="Control" parent="PauseMenu/VBoxContainer" unique_id=510658954]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="ResumeButton" type="Button" parent="PauseMenu/VBoxContainer" unique_id=482879499]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+text = "Resume"
+
+[node name="ExitButton" type="Button" parent="PauseMenu/VBoxContainer" unique_id=75505049]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+text = "Exit"
+
+[connection signal="pressed" from="ButtonContainer/MarginContainer/PauseButton" to="." method="_on_toggle_pause"]
+[connection signal="pressed" from="PauseMenu/VBoxContainer/ResumeButton" to="." method="_on_toggle_pause"]
+[connection signal="pressed" from="PauseMenu/VBoxContainer/ExitButton" to="." method="_on_exit_button_pressed"]

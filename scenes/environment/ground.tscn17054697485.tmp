@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bw10w2ecdey75"]
+
+[ext_resource type="Texture2D" uid="uid://c8nli6tws5sfi" path="res://assets/images/backgrounds/ground.png" id="1_au3k8"]
+[ext_resource type="Script" uid="uid://bws1pypxvmxlm" path="res://scripts/environment/ground.gd" id="1_kfsio"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sugp2"]
+size = Vector2(2304, 64)
+
+[node name="Ground" type="StaticBody2D" unique_id=628025780]
+position = Vector2(1152, 0)
+script = ExtResource("1_kfsio")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2080183019]
+position = Vector2(0, 600)
+texture = ExtResource("1_au3k8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1834843288]
+position = Vector2(0, 616)
+shape = SubResource("RectangleShape2D_sugp2")

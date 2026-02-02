@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://cy0j76l7eeuie"]
+
+[ext_resource type="PackedScene" uid="uid://bw10w2ecdey75" path="res://scenes/environment/ground.tscn" id="1_0wfyh"]
+[ext_resource type="PackedScene" uid="uid://s6p48v6bbsjv" path="res://scenes/environment/background.tscn" id="1_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://cqqyveasbsovi" path="res://scenes/player/player.tscn" id="1_o5qli"]
+[ext_resource type="Script" uid="uid://dnbxkhye5c7hu" path="res://scripts/main.gd" id="1_tbgi4"]
+[ext_resource type="Script" uid="uid://clco8avjh1m3e" path="res://scripts/player/camera.gd" id="4_jyhfs"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tbgi4"]
+size = Vector2(128, 64)
+
+[node name="Main" type="Node2D" unique_id=1319144943]
+script = ExtResource("1_tbgi4")
+
+[node name="Background" parent="." unique_id=441254955 instance=ExtResource("1_jyhfs")]
+
+[node name="Ground" parent="." unique_id=1967420074 instance=ExtResource("1_0wfyh")]
+
+[node name="FakeGround" type="StaticBody2D" parent="." unique_id=1097402064]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FakeGround" unique_id=2074820264]
+position = Vector2(-64, 616)
+shape = SubResource("RectangleShape2D_tbgi4")
+
+[node name="Player" parent="." unique_id=865745188 instance=ExtResource("1_o5qli")]
+position = Vector2(-72, 528)
+speed = 300.0
+jump = -500.0
+
+[node name="Camera" type="Camera2D" parent="." unique_id=1257985033]
+scale = Vector2(2.7768376, 2.6447835)
+anchor_mode = 0
+limit_enabled = false
+limit_left = 0
+limit_top = 0
+limit_right = 1152
+limit_bottom = 648
+script = ExtResource("4_jyhfs")
+
+[node name="GroundObstacleSpawn" type="Marker2D" parent="." unique_id=195378248]
+position = Vector2(1952, 584)
+gizmo_extents = 50.0
+
+[node name="GroundObstacleDespawn" type="Marker2D" parent="." unique_id=503804105]
+position = Vector2(192, 584)
+gizmo_extents = 50.0
